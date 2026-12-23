@@ -1,5 +1,5 @@
 ---
-import LegalContent from '../../components/LegalContent.astro';
+import PrivacyPolicy from '../../components/PrivacyPolicy.astro';
 import MainLayout from '../../layouts/MainLayout.astro';
 import { isValidLocale } from '../../utils/i18n';
 import { locales, translations } from '../../utils/translations';
@@ -23,10 +23,5 @@ const t = translations[lang];
   description={t.seo.privacyDescription}
   slug="privacy"
 >
-  <LegalContent
-    title={t.privacy.title}
-    intro={t.privacy.intro}
-    sections={t.privacy.sections}
-    disclaimer={t.privacy.disclaimer}
-  />
+  <PrivacyPolicy lang={lang} />
 </MainLayout>

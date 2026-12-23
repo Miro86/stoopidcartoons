@@ -1,3 +1,15 @@
+import { privacyPolicies, privacyUpdated } from '../data/privacy';
+
+function privacyTranslation(locale: keyof typeof privacyPolicies) {
+  const policy = privacyPolicies[locale];
+  return {
+    title: policy.title,
+    intro: policy.intro,
+    sections: policy.sections,
+    disclaimer: `${policy.updatedLabel}: ${privacyUpdated}`,
+  };
+}
+
 export const legalTranslations = {
   en: {
     seo: {
@@ -6,45 +18,7 @@ export const legalTranslations = {
       termsTitle: "Terms of Service — StoopidCartoons",
       termsDescription: "Terms that apply to the StoopidCartoons website, apps, games, digital content, and related services."
     },
-    privacy: {
-      title: "Privacy Policy",
-      intro: "This Privacy Policy explains how StoopidCartoons collects, uses, stores, shares, and protects information when you use our website, apps, games, store listings, support channels, and related services.",
-      sections: [
-        {
-          title: "Scope and controller",
-          body: "This policy applies to the StoopidCartoons website, Android apps and games, future iOS apps and games, and related services unless a specific product includes its own separate privacy notice. StoopidCartoons is the controller of personal data processed under this policy unless a different controller is clearly identified for a specific service or transaction."
-        },
-        {
-          title: "Information we collect",
-          body: "Depending on the product, device, and your settings, we may collect information such as contact details you send to us, support messages, account identifiers, device and app information, IP address, crash logs, diagnostics, gameplay or usage events, subscription or purchase status, store identifiers, advertising identifiers where permitted, cookie data on the website, and content you choose to submit. We do not intentionally collect more data than is reasonably necessary for the operation, improvement, security, support, and lawful business administration of our services."
-        },
-        {
-          title: "How we use information",
-          body: "We use information to provide and operate our services, maintain account or gameplay functionality, process transactions, improve performance and usability, secure our systems, prevent fraud or abuse, answer support requests, communicate about important service matters, comply with legal obligations, and enforce our contractual rights. Where allowed by law, we may also use aggregated or de-identified information for analytics, product planning, and business reporting."
-        },
-        {
-          title: "Legal bases, consent, and permissions",
-          body: "Depending on your location, we process information on the basis of contract performance, legitimate interests, compliance with legal obligations, and consent where consent is required. If an app requests access to device features or data protected by platform permissions, we expect that access to be disclosed in the app and controlled through the permission prompts and settings provided by your device or platform. If tracking, personalized advertising, or similar processing is used in a specific product, that product should provide any disclosures and permission requests required by applicable law or platform rules."
-        },
-        {
-          title: "Sharing, processors, SDKs, and stores",
-          body: "We do not sell personal data. We may share data with service providers and business processors that help us host services, measure analytics, report crashes, deliver content, manage communications, process payments, provide customer support, or secure our systems. We may also receive or reconcile limited transaction and subscription data from Google Play, Apple, or other platform providers. If a product includes third-party SDKs, embedded services, ad networks, or analytics tools, the data they process must be treated consistently with this policy and applicable platform disclosures."
-        },
-        {
-          title: "Retention, deletion, and your rights",
-          body: "We retain information only for as long as reasonably necessary for the purposes described in this policy, including support, security, fraud prevention, accounting, and legal compliance. Retention periods may differ by data type and product. Subject to applicable law, you may have rights to access, correct, delete, restrict, object to, or receive a copy of your personal data, and to withdraw consent where processing is based on consent. Where a product offers an account, deletion requests may require verification and may be limited where we must keep certain records for security, dispute resolution, tax, accounting, or legal reasons."
-        },
-        {
-          title: "Security, international transfers, and children",
-          body: "We use reasonable technical and organizational measures designed to protect information against unauthorized access, loss, misuse, or alteration, but no system can be guaranteed completely secure. Your information may be processed in countries other than your own where our providers or infrastructure operate, subject to appropriate safeguards where required by law. Some products may be directed to broad audiences, and if a specific app or game is designed for children or likely to be used by children, we aim to reduce data collection, limit sensitive processing, and follow applicable child privacy and platform requirements."
-        },
-        {
-          title: "Changes and contact",
-          body: "We may update this Privacy Policy from time to time to reflect changes in our products, data practices, technologies, legal requirements, or platform rules. The updated version becomes effective when posted unless a different effective date is stated. For privacy questions, access or deletion requests, or legal notices related to personal data, contact us through the privacy or legal contact details published on our website."
-        }
-      ],
-      disclaimer: "Last updated: March 19, 2026."
-    },
+    privacy: privacyTranslation("en"),
     terms: {
       title: "Terms of Service",
       intro: "These Terms of Service govern your access to and use of the StoopidCartoons website, apps, games, digital content, store listings, and related services.",
@@ -93,45 +67,7 @@ export const legalTranslations = {
       termsTitle: "Nutzungsbedingungen — StoopidCartoons",
       termsDescription: "Bedingungen für die StoopidCartoons-Website, Apps, Spiele, digitale Inhalte und zugehörige Dienste."
     },
-    privacy: {
-      title: "Datenschutzerklärung",
-      intro: "Diese Datenschutzerklärung erläutert, wie StoopidCartoons Informationen erhebt, verwendet, speichert, weitergibt und schützt, wenn Sie unsere Website, Apps, Spiele, Store-Einträge, Support-Kanäle und zugehörigen Dienste nutzen.",
-      sections: [
-        {
-          title: "Geltungsbereich und Verantwortlicher",
-          body: "Diese Richtlinie gilt für die StoopidCartoons-Website, Android-Apps und -Spiele, zukünftige iOS-Apps und -Spiele sowie verbundene Dienste, sofern ein bestimmtes Produkt nicht eine eigene separate Datenschutzerklärung enthält. StoopidCartoons ist der Verantwortliche für personenbezogene Daten, die nach dieser Richtlinie verarbeitet werden, sofern für einen bestimmten Dienst oder eine bestimmte Transaktion nicht ausdrücklich ein anderer Verantwortlicher genannt wird."
-        },
-        {
-          title: "Welche Informationen wir erfassen",
-          body: "Je nach Produkt, Gerät und Ihren Einstellungen können wir Informationen wie von Ihnen gesendete Kontaktdaten, Support-Nachrichten, Konto-Kennungen, Geräte- und App-Informationen, IP-Adresse, Absturzprotokolle, Diagnosedaten, Spiel- oder Nutzungsereignisse, Abo- oder Kaufstatus, Store-Kennungen, Werbe-IDs soweit zulässig, Cookie-Daten auf der Website sowie Inhalte erfassen, die Sie freiwillig übermitteln. Wir erfassen nicht absichtlich mehr Daten, als für den Betrieb, die Verbesserung, die Sicherheit, den Support und die rechtmäßige geschäftliche Verwaltung unserer Dienste vernünftigerweise erforderlich sind."
-        },
-        {
-          title: "Wie wir Informationen verwenden",
-          body: "Wir verwenden Informationen, um unsere Dienste bereitzustellen und zu betreiben, Konto- oder Spielfunktionen zu erhalten, Transaktionen zu verarbeiten, Leistung und Nutzbarkeit zu verbessern, unsere Systeme zu sichern, Betrug oder Missbrauch zu verhindern, Support-Anfragen zu beantworten, über wichtige Serviceangelegenheiten zu kommunizieren, gesetzliche Verpflichtungen zu erfüllen und unsere vertraglichen Rechte durchzusetzen. Soweit gesetzlich zulässig, können wir außerdem aggregierte oder anonymisierte Informationen für Analysen, Produktplanung und Geschäftsberichte verwenden."
-        },
-        {
-          title: "Rechtsgrundlagen, Einwilligung und Berechtigungen",
-          body: "Abhängig von Ihrem Standort verarbeiten wir Informationen auf Grundlage der Vertragserfüllung, berechtigter Interessen, gesetzlicher Verpflichtungen und einer Einwilligung, sofern eine Einwilligung erforderlich ist. Wenn eine App Zugriff auf Gerätefunktionen oder Daten verlangt, die durch Plattformberechtigungen geschützt sind, erwarten wir, dass dieser Zugriff in der App offengelegt und über die von Ihrem Gerät oder Ihrer Plattform bereitgestellten Berechtigungsabfragen und Einstellungen gesteuert wird. Wenn in einem bestimmten Produkt Tracking, personalisierte Werbung oder ähnliche Verarbeitungen eingesetzt werden, sollte dieses Produkt die nach geltendem Recht oder nach Plattformregeln erforderlichen Hinweise und Einwilligungsanfragen bereitstellen."
-        },
-        {
-          title: "Weitergabe, Auftragsverarbeiter, SDKs und Stores",
-          body: "Wir verkaufen keine personenbezogenen Daten. Wir können Daten mit Dienstleistern und Auftragsverarbeitern teilen, die uns beim Hosting, bei Analysen, Absturzberichten, der Auslieferung von Inhalten, der Kommunikation, der Zahlungsabwicklung, dem Kundensupport oder der Systemsicherheit unterstützen. Wir können außerdem begrenzte Transaktions- und Abonnementdaten von Google Play, Apple oder anderen Plattformanbietern erhalten oder abgleichen. Wenn ein Produkt Drittanbieter-SDKs, eingebettete Dienste, Werbenetzwerke oder Analysewerkzeuge enthält, müssen die dort verarbeiteten Daten im Einklang mit dieser Richtlinie und den anwendbaren Plattformoffenlegungen behandelt werden."
-        },
-        {
-          title: "Speicherung, Löschung und Ihre Rechte",
-          body: "Wir speichern Informationen nur so lange, wie es für die in dieser Richtlinie beschriebenen Zwecke vernünftigerweise erforderlich ist, einschließlich Support, Sicherheit, Betrugsprävention, Buchhaltung und rechtlicher Compliance. Die Speicherfristen können je nach Datentyp und Produkt unterschiedlich sein. Vorbehaltlich des geltenden Rechts können Sie das Recht haben, auf Ihre personenbezogenen Daten zuzugreifen, sie zu berichtigen, zu löschen, die Verarbeitung einzuschränken, ihr zu widersprechen oder eine Kopie zu erhalten sowie eine Einwilligung zu widerrufen, soweit die Verarbeitung auf Einwilligung beruht. Wenn ein Produkt ein Konto anbietet, können Löschanträge eine Verifizierung erfordern und insoweit eingeschränkt sein, als wir bestimmte Aufzeichnungen aus Sicherheits-, Streitbeilegungs-, Steuer-, Buchhaltungs- oder Rechtsgründen aufbewahren müssen."
-        },
-        {
-          title: "Sicherheit, internationale Übermittlungen und Kinder",
-          body: "Wir treffen angemessene technische und organisatorische Maßnahmen, die dazu bestimmt sind, Informationen vor unbefugtem Zugriff, Verlust, Missbrauch oder Veränderung zu schützen; allerdings kann kein System vollständige Sicherheit garantieren. Ihre Informationen können in Ländern außerhalb Ihres eigenen Landes verarbeitet werden, in denen unsere Anbieter oder Infrastrukturen tätig sind, vorbehaltlich geeigneter Garantien, soweit das Gesetz diese verlangt. Einige Produkte können sich an ein breites Publikum richten; wenn eine bestimmte App oder ein bestimmtes Spiel für Kinder entwickelt wurde oder voraussichtlich von Kindern genutzt wird, bemühen wir uns, die Datenerhebung zu reduzieren, sensible Verarbeitungen zu begrenzen und die geltenden Anforderungen zum Schutz von Kindern und der Plattformen einzuhalten."
-        },
-        {
-          title: "Änderungen und Kontakt",
-          body: "Wir können diese Datenschutzerklärung von Zeit zu Zeit aktualisieren, um Änderungen an unseren Produkten, Datenpraktiken, Technologien, gesetzlichen Anforderungen oder Plattformregeln zu berücksichtigen. Die aktualisierte Fassung gilt ab dem Zeitpunkt der Veröffentlichung, sofern nicht ein anderes Inkrafttretensdatum angegeben ist. Für Datenschutzfragen, Auskunfts- oder Löschanträge oder rechtliche Mitteilungen im Zusammenhang mit personenbezogenen Daten kontaktieren Sie uns bitte über die auf unserer Website veröffentlichten Datenschutz- oder Rechtskontaktangaben."
-        }
-      ],
-      disclaimer: "Zuletzt aktualisiert: 19. März 2026."
-    },
+    privacy: privacyTranslation("de"),
     terms: {
       title: "Nutzungsbedingungen",
       intro: "Diese Nutzungsbedingungen regeln Ihren Zugriff auf und Ihre Nutzung der StoopidCartoons-Website, Apps, Spiele, digitalen Inhalte, Store-Einträge und zugehörigen Dienste.",
@@ -180,45 +116,7 @@ export const legalTranslations = {
       termsTitle: "Conditions d’utilisation — StoopidCartoons",
       termsDescription: "Conditions applicables au site StoopidCartoons, aux applications, aux jeux, aux contenus numériques et aux services associés."
     },
-    privacy: {
-      title: "Politique de confidentialité",
-      intro: "Cette Politique de confidentialité explique comment StoopidCartoons collecte, utilise, stocke, partage et protège les informations lorsque vous utilisez notre site web, nos applications, nos jeux, nos fiches de store, nos canaux de support et nos services associés.",
-      sections: [
-        {
-          title: "Champ d’application et responsable du traitement",
-          body: "Cette politique s’applique au site web StoopidCartoons, aux applications et jeux Android, aux futures applications et jeux iOS, ainsi qu’aux services associés, sauf si un produit particulier comporte sa propre notice de confidentialité distincte. StoopidCartoons est le responsable du traitement des données personnelles traitées en vertu de cette politique, sauf si un autre responsable est clairement identifié pour un service ou une transaction spécifique."
-        },
-        {
-          title: "Informations que nous collectons",
-          body: "Selon le produit, l’appareil et vos paramètres, nous pouvons collecter des informations telles que les coordonnées que vous nous envoyez, les messages de support, les identifiants de compte, les informations sur l’appareil et l’application, l’adresse IP, les journaux de crash, les diagnostics, les événements de jeu ou d’utilisation, l’état des abonnements ou des achats, les identifiants de store, les identifiants publicitaires lorsque cela est autorisé, les données de cookies sur le site web et le contenu que vous choisissez de soumettre. Nous ne collectons pas intentionnellement plus de données que ce qui est raisonnablement nécessaire au fonctionnement, à l’amélioration, à la sécurité, au support et à l’administration légitime de nos services."
-        },
-        {
-          title: "Comment nous utilisons les informations",
-          body: "Nous utilisons les informations pour fournir et exploiter nos services, maintenir les fonctionnalités de compte ou de jeu, traiter les transactions, améliorer les performances et l’utilisabilité, sécuriser nos systèmes, prévenir la fraude ou les abus, répondre aux demandes de support, communiquer sur des questions importantes liées au service, respecter nos obligations légales et faire valoir nos droits contractuels. Lorsque la loi l’autorise, nous pouvons également utiliser des informations agrégées ou désidentifiées à des fins d’analyse, de planification produit et de reporting d’activité."
-        },
-        {
-          title: "Bases légales, consentement et autorisations",
-          body: "Selon votre lieu de résidence, nous traitons les informations sur la base de l’exécution du contrat, de nos intérêts légitimes, du respect d’obligations légales et du consentement lorsque celui-ci est requis. Si une application demande l’accès à des fonctions de l’appareil ou à des données protégées par les autorisations de la plateforme, nous attendons que cet accès soit expliqué dans l’application et contrôlé par les demandes d’autorisation et les réglages fournis par votre appareil ou votre plateforme. Si un produit utilise le suivi, la publicité personnalisée ou un traitement similaire, il doit fournir les informations et demandes d’autorisation exigées par la loi applicable ou les règles de la plateforme."
-        },
-        {
-          title: "Partage, sous-traitants, SDK et stores",
-          body: "Nous ne vendons pas de données personnelles. Nous pouvons partager des données avec des prestataires et sous-traitants qui nous aident à héberger les services, mesurer l’analyse, signaler les crashs, diffuser du contenu, gérer les communications, traiter les paiements, fournir le support client ou sécuriser nos systèmes. Nous pouvons également recevoir ou rapprocher des données limitées de transaction et d’abonnement provenant de Google Play, d’Apple ou d’autres fournisseurs de plateforme. Si un produit intègre des SDK tiers, des services embarqués, des réseaux publicitaires ou des outils d’analyse, les données qu’ils traitent doivent être gérées conformément à cette politique et aux déclarations requises par les plateformes."
-        },
-        {
-          title: "Conservation, suppression et vos droits",
-          body: "Nous conservons les informations uniquement pendant la durée raisonnablement nécessaire aux finalités décrites dans cette politique, y compris le support, la sécurité, la prévention de la fraude, la comptabilité et la conformité légale. Les durées de conservation peuvent varier selon le type de données et le produit. Sous réserve du droit applicable, vous pouvez disposer de droits d’accès, de rectification, d’effacement, de limitation, d’opposition ou de portabilité, ainsi que du droit de retirer votre consentement lorsque le traitement repose sur celui-ci. Lorsqu’un produit propose un compte, les demandes de suppression peuvent nécessiter une vérification et rester limitées si nous devons conserver certains enregistrements pour des raisons de sécurité, de résolution des litiges, de fiscalité, de comptabilité ou d’obligations légales."
-        },
-        {
-          title: "Sécurité, transferts internationaux et enfants",
-          body: "Nous mettons en œuvre des mesures techniques et organisationnelles raisonnables destinées à protéger les informations contre l’accès non autorisé, la perte, l’usage abusif ou l’altération, mais aucun système ne peut être garanti totalement sécurisé. Vos informations peuvent être traitées dans des pays autres que le vôtre là où nos prestataires ou infrastructures opèrent, sous réserve de garanties appropriées lorsque la loi l’exige. Certains produits peuvent s’adresser à un large public et, lorsqu’une application ou un jeu est conçu pour les enfants ou susceptible d’être utilisé par des enfants, nous cherchons à limiter la collecte de données, à limiter les traitements sensibles et à respecter les exigences applicables de protection de l’enfance et des plateformes."
-        },
-        {
-          title: "Modifications et contact",
-          body: "Nous pouvons mettre à jour cette Politique de confidentialité de temps à autre afin de refléter l’évolution de nos produits, de nos pratiques de données, de nos technologies, des exigences légales ou des règles des plateformes. La version mise à jour prend effet dès sa publication, sauf indication d’une autre date d’entrée en vigueur. Pour toute question relative à la confidentialité, demande d’accès ou de suppression, ou notification légale liée aux données personnelles, contactez-nous via les coordonnées de confidentialité ou de contact juridique publiées sur notre site."
-        }
-      ],
-      disclaimer: "Dernière mise à jour : 19 mars 2026."
-    },
+    privacy: privacyTranslation("fr"),
     terms: {
       title: "Conditions d’utilisation",
       intro: "Ces Conditions d’utilisation régissent votre accès et votre utilisation du site StoopidCartoons, des applications, des jeux, des contenus numériques, des fiches de store et des services associés.",
@@ -267,45 +165,7 @@ export const legalTranslations = {
       termsTitle: "Termini di servizio — StoopidCartoons",
       termsDescription: "Termini applicabili al sito StoopidCartoons, alle app, ai giochi, ai contenuti digitali e ai servizi correlati."
     },
-    privacy: {
-      title: "Privacy Policy",
-      intro: "Questa Privacy Policy spiega come StoopidCartoons raccoglie, utilizza, conserva, condivide e protegge le informazioni quando utilizzi il nostro sito web, le nostre app, i nostri giochi, le pagine store, i canali di supporto e i servizi correlati.",
-      sections: [
-        {
-          title: "Ambito di applicazione e titolare del trattamento",
-          body: "Questa policy si applica al sito web StoopidCartoons, alle app e ai giochi Android, alle future app e giochi iOS e ai servizi correlati, salvo che un prodotto specifico includa una propria informativa privacy separata. StoopidCartoons è il titolare del trattamento dei dati personali trattati ai sensi di questa policy, salvo che per un determinato servizio o una specifica transazione venga chiaramente indicato un diverso titolare."
-        },
-        {
-          title: "Informazioni che raccogliamo",
-          body: "A seconda del prodotto, del dispositivo e delle tue impostazioni, possiamo raccogliere informazioni come i dati di contatto che ci invii, messaggi di supporto, identificativi di account, informazioni su dispositivo e app, indirizzo IP, log di crash, diagnostica, eventi di utilizzo o di gioco, stato di acquisti o abbonamenti, identificativi dello store, identificativi pubblicitari ove consentiti, dati dei cookie sul sito web e contenuti che scegli di inviare. Non raccogliamo intenzionalmente più dati di quelli ragionevolmente necessari per il funzionamento, il miglioramento, la sicurezza, il supporto e la gestione lecita dei nostri servizi."
-        },
-        {
-          title: "Come utilizziamo le informazioni",
-          body: "Utilizziamo le informazioni per fornire e gestire i nostri servizi, mantenere funzionalità di account o di gioco, elaborare transazioni, migliorare prestazioni e usabilità, proteggere i nostri sistemi, prevenire frodi o abusi, rispondere alle richieste di supporto, comunicare su questioni importanti relative al servizio, adempiere obblighi legali e far valere i nostri diritti contrattuali. Quando consentito dalla legge, possiamo anche utilizzare informazioni aggregate o de-identificate per analisi, pianificazione dei prodotti e report aziendali."
-        },
-        {
-          title: "Basi giuridiche, consenso e permessi",
-          body: "A seconda della tua località, trattiamo le informazioni sulla base dell’esecuzione del contratto, del legittimo interesse, degli obblighi di legge e del consenso, quando il consenso è richiesto. Se un’app richiede accesso a funzioni del dispositivo o a dati protetti da permessi della piattaforma, ci aspettiamo che tale accesso sia spiegato nell’app e gestito tramite le richieste di autorizzazione e le impostazioni offerte dal dispositivo o dalla piattaforma. Se un prodotto utilizza tracciamento, pubblicità personalizzata o trattamenti simili, tale prodotto deve fornire le informative e le richieste di autorizzazione richieste dalla legge applicabile o dalle regole della piattaforma."
-        },
-        {
-          title: "Condivisione, responsabili esterni, SDK e store",
-          body: "Non vendiamo dati personali. Possiamo condividere dati con fornitori di servizi e responsabili esterni che ci aiutano a ospitare i servizi, misurare analisi, segnalare crash, distribuire contenuti, gestire comunicazioni, elaborare pagamenti, fornire supporto clienti o proteggere i nostri sistemi. Possiamo inoltre ricevere o riconciliare dati limitati su transazioni e abbonamenti da Google Play, Apple o altri fornitori di piattaforma. Se un prodotto include SDK di terze parti, servizi incorporati, reti pubblicitarie o strumenti di analisi, i dati da essi trattati devono essere gestiti in modo coerente con questa policy e con le informative richieste dalle piattaforme."
-        },
-        {
-          title: "Conservazione, cancellazione e tuoi diritti",
-          body: "Conserviamo le informazioni solo per il tempo ragionevolmente necessario alle finalità descritte in questa policy, incluso supporto, sicurezza, prevenzione delle frodi, contabilità e conformità legale. I periodi di conservazione possono variare in base al tipo di dato e al prodotto. In base alla legge applicabile, potresti avere il diritto di accedere ai tuoi dati personali, correggerli, cancellarli, limitarne il trattamento, opporti o riceverne una copia, nonché di revocare il consenso quando il trattamento si basa sul consenso. Se un prodotto offre un account, le richieste di cancellazione possono richiedere verifica e possono essere limitate quando dobbiamo conservare determinati record per ragioni di sicurezza, gestione delle controversie, fiscali, contabili o legali."
-        },
-        {
-          title: "Sicurezza, trasferimenti internazionali e minori",
-          body: "Adottiamo misure tecniche e organizzative ragionevoli progettate per proteggere le informazioni da accessi non autorizzati, perdita, uso improprio o alterazione, ma nessun sistema può essere garantito come completamente sicuro. Le tue informazioni possono essere trattate in paesi diversi dal tuo dove operano i nostri fornitori o la nostra infrastruttura, con adeguate garanzie quando richieste dalla legge. Alcuni prodotti possono essere rivolti a un pubblico generale e, se una specifica app o gioco è progettata per bambini o è verosimilmente utilizzata da bambini, cerchiamo di ridurre la raccolta dei dati, limitare i trattamenti sensibili e seguire i requisiti applicabili in materia di privacy dei minori e delle piattaforme."
-        },
-        {
-          title: "Modifiche e contatti",
-          body: "Possiamo aggiornare questa Privacy Policy di tanto in tanto per riflettere cambiamenti nei nostri prodotti, nelle pratiche sui dati, nelle tecnologie, nei requisiti legali o nelle regole delle piattaforme. La versione aggiornata diventa efficace quando viene pubblicata, salvo diversa data di efficacia indicata. Per domande sulla privacy, richieste di accesso o cancellazione, o comunicazioni legali relative ai dati personali, contattaci tramite i recapiti privacy o legali pubblicati sul nostro sito."
-        }
-      ],
-      disclaimer: "Ultimo aggiornamento: 19 marzo 2026."
-    },
+    privacy: privacyTranslation("it"),
     terms: {
       title: "Termini di servizio",
       intro: "Questi Termini di servizio disciplinano l’accesso e l’uso del sito StoopidCartoons, delle app, dei giochi, dei contenuti digitali, delle pagine store e dei servizi correlati.",
@@ -354,21 +214,7 @@ export const legalTranslations = {
       termsTitle: "Términos del servicio — StoopidCartoons",
       termsDescription: "Términos aplicables al sitio de StoopidCartoons, las apps, los juegos, el contenido digital y los servicios relacionados."
     },
-    privacy: {
-      title: "Política de privacidad",
-      intro: "Esta Política de privacidad explica cómo StoopidCartoons recopila, usa, almacena, comparte y protege la información cuando utilizas nuestro sitio web, apps, juegos, fichas de tienda, canales de soporte y servicios relacionados.",
-      sections: [
-        { title: "Ámbito y responsable del tratamiento", body: "Esta política se aplica al sitio web de StoopidCartoons, a las apps y juegos de Android, a las futuras apps y juegos de iOS y a los servicios relacionados, salvo que un producto concreto incluya su propio aviso de privacidad independiente. StoopidCartoons es el responsable del tratamiento de los datos personales procesados conforme a esta política, salvo que se identifique claramente otro responsable para un servicio o una transacción específica." },
-        { title: "Información que recopilamos", body: "Según el producto, el dispositivo y tu configuración, podemos recopilar información como los datos de contacto que nos envías, mensajes de soporte, identificadores de cuenta, información del dispositivo y de la app, dirección IP, registros de fallos, diagnósticos, eventos de uso o de juego, estado de compras o suscripciones, identificadores de tienda, identificadores publicitarios cuando esté permitido, datos de cookies en el sitio web y contenido que decidas enviar. No recopilamos intencionadamente más datos de los razonablemente necesarios para el funcionamiento, la mejora, la seguridad, el soporte y la administración lícita de nuestros servicios." },
-        { title: "Cómo usamos la información", body: "Usamos la información para proporcionar y operar nuestros servicios, mantener funciones de cuenta o de juego, procesar transacciones, mejorar el rendimiento y la usabilidad, proteger nuestros sistemas, prevenir fraude o abuso, responder a solicitudes de soporte, comunicarnos sobre asuntos importantes del servicio, cumplir obligaciones legales y hacer valer nuestros derechos contractuales. Cuando la ley lo permite, también podemos usar información agregada o desidentificada para analítica, planificación de producto e informes empresariales." },
-        { title: "Bases legales, consentimiento y permisos", body: "Según tu ubicación, tratamos la información sobre la base de la ejecución del contrato, intereses legítimos, cumplimiento de obligaciones legales y consentimiento cuando el consentimiento sea necesario. Si una app solicita acceso a funciones del dispositivo o a datos protegidos por permisos de la plataforma, esperamos que ese acceso se explique en la app y se controle mediante las solicitudes de permiso y la configuración ofrecida por tu dispositivo o plataforma. Si un producto utiliza seguimiento, publicidad personalizada o un tratamiento similar, ese producto debe proporcionar las divulgaciones y solicitudes de permiso exigidas por la ley aplicable o por las reglas de la plataforma." },
-        { title: "Cesión, encargados, SDK y tiendas", body: "No vendemos datos personales. Podemos compartir datos con proveedores de servicios y encargados que nos ayudan a alojar servicios, medir analítica, informar de fallos, entregar contenido, gestionar comunicaciones, procesar pagos, prestar soporte al cliente o asegurar nuestros sistemas. También podemos recibir o conciliar datos limitados de transacciones y suscripciones de Google Play, Apple u otros proveedores de plataforma. Si un producto incluye SDK de terceros, servicios integrados, redes publicitarias o herramientas de análisis, los datos que procesen deben tratarse de forma coherente con esta política y con las divulgaciones aplicables de la plataforma." },
-        { title: "Conservación, eliminación y tus derechos", body: "Conservamos la información solo durante el tiempo razonablemente necesario para los fines descritos en esta política, incluido soporte, seguridad, prevención del fraude, contabilidad y cumplimiento legal. Los periodos de conservación pueden variar según el tipo de dato y el producto. Según la ley aplicable, puedes tener derecho a acceder, rectificar, eliminar, limitar, oponerte al tratamiento o recibir una copia de tus datos personales, así como a retirar el consentimiento cuando el tratamiento se base en él. Cuando un producto ofrezca una cuenta, las solicitudes de eliminación pueden requerir verificación y estar limitadas cuando debamos conservar determinados registros por motivos de seguridad, resolución de conflictos, fiscales, contables o legales." },
-        { title: "Seguridad, transferencias internacionales y menores", body: "Utilizamos medidas técnicas y organizativas razonables diseñadas para proteger la información contra accesos no autorizados, pérdida, uso indebido o alteración, pero ningún sistema puede garantizarse como completamente seguro. Tu información puede procesarse en países distintos al tuyo donde operen nuestros proveedores o infraestructuras, con las salvaguardas adecuadas cuando así lo exija la ley. Algunos productos pueden dirigirse a audiencias generales y, si una app o juego concreto está diseñado para menores o es probable que sea utilizado por menores, intentamos reducir la recopilación de datos, limitar el tratamiento sensible y cumplir los requisitos aplicables de privacidad infantil y de plataforma." },
-        { title: "Cambios y contacto", body: "Podemos actualizar esta Política de privacidad ocasionalmente para reflejar cambios en nuestros productos, prácticas de datos, tecnologías, requisitos legales o reglas de las plataformas. La versión actualizada entra en vigor cuando se publica, salvo que se indique otra fecha de entrada en vigor. Para preguntas de privacidad, solicitudes de acceso o eliminación, o avisos legales relacionados con datos personales, contáctanos a través de los datos de contacto de privacidad o legales publicados en nuestro sitio web." }
-      ],
-      disclaimer: "Última actualización: 19 de marzo de 2026."
-    },
+    privacy: privacyTranslation("es"),
     terms: {
       title: "Términos del servicio",
       intro: "Estos Términos del servicio regulan tu acceso y uso del sitio web de StoopidCartoons, las apps, los juegos, el contenido digital, las fichas de tienda y los servicios relacionados.",
@@ -393,21 +239,7 @@ export const legalTranslations = {
       termsTitle: "Termos de serviço — StoopidCartoons",
       termsDescription: "Termos aplicáveis ao site da StoopidCartoons, apps, jogos, conteúdos digitais e serviços relacionados."
     },
-    privacy: {
-      title: "Política de privacidade",
-      intro: "Esta Política de privacidade explica como a StoopidCartoons recolhe, usa, armazena, partilha e protege informações quando utilizas o nosso site, apps, jogos, páginas de store, canais de suporte e serviços relacionados.",
-      sections: [
-        { title: "Âmbito e responsável pelo tratamento", body: "Esta política aplica-se ao site da StoopidCartoons, às apps e jogos Android, às futuras apps e jogos iOS e aos serviços relacionados, salvo se um produto específico incluir o seu próprio aviso de privacidade separado. A StoopidCartoons é a responsável pelo tratamento dos dados pessoais processados ao abrigo desta política, salvo se outro responsável for claramente identificado para um serviço ou transação específica." },
-        { title: "Informações que recolhemos", body: "Consoante o produto, o dispositivo e as tuas definições, podemos recolher informações como dados de contacto que nos envias, mensagens de suporte, identificadores de conta, informações do dispositivo e da app, endereço IP, registos de falhas, diagnósticos, eventos de utilização ou de jogo, estado de compras ou subscrições, identificadores da store, identificadores publicitários quando permitido, dados de cookies no site e conteúdo que escolhas enviar. Não recolhemos intencionalmente mais dados do que os razoavelmente necessários para o funcionamento, melhoria, segurança, suporte e administração lícita dos nossos serviços." },
-        { title: "Como usamos as informações", body: "Usamos as informações para fornecer e operar os nossos serviços, manter funcionalidades de conta ou de jogo, processar transações, melhorar o desempenho e a usabilidade, proteger os nossos sistemas, prevenir fraude ou abuso, responder a pedidos de suporte, comunicar sobre assuntos importantes do serviço, cumprir obrigações legais e fazer valer os nossos direitos contratuais. Quando permitido por lei, podemos também usar informações agregadas ou desidentificadas para analytics, planeamento de produto e relatórios de negócio." },
-        { title: "Bases legais, consentimento e permissões", body: "Dependendo da tua localização, tratamos informações com base na execução do contrato, interesses legítimos, cumprimento de obrigações legais e consentimento, quando o consentimento é exigido. Se uma app solicitar acesso a funcionalidades do dispositivo ou a dados protegidos por permissões da plataforma, esperamos que esse acesso seja explicado na app e controlado através dos pedidos de permissão e definições fornecidos pelo teu dispositivo ou plataforma. Se um produto usar rastreamento, publicidade personalizada ou tratamento semelhante, esse produto deve fornecer os avisos e pedidos de autorização exigidos pela lei aplicável ou pelas regras da plataforma." },
-        { title: "Partilha, subcontratantes, SDKs e stores", body: "Não vendemos dados pessoais. Podemos partilhar dados com prestadores de serviços e subcontratantes que nos ajudam a alojar serviços, medir analytics, reportar falhas, distribuir conteúdo, gerir comunicações, processar pagamentos, prestar suporte ao cliente ou proteger os nossos sistemas. Podemos também receber ou reconciliar dados limitados de transações e subscrições provenientes da Google Play, da Apple ou de outros fornecedores de plataforma. Se um produto incluir SDKs de terceiros, serviços incorporados, redes publicitárias ou ferramentas de análise, os dados por eles tratados devem ser tratados de forma consistente com esta política e com as divulgações aplicáveis da plataforma." },
-        { title: "Retenção, eliminação e os teus direitos", body: "Mantemos as informações apenas durante o período razoavelmente necessário para os fins descritos nesta política, incluindo suporte, segurança, prevenção de fraude, contabilidade e conformidade legal. Os períodos de retenção podem variar conforme o tipo de dados e o produto. Ao abrigo da lei aplicável, poderás ter direitos de acesso, retificação, eliminação, limitação, oposição ou obtenção de cópia dos teus dados pessoais, bem como de retirar o consentimento quando o tratamento se baseie no consentimento. Quando um produto ofereça conta, os pedidos de eliminação podem exigir verificação e podem ser limitados quando tenhamos de manter determinados registos por motivos de segurança, resolução de litígios, fiscais, contabilísticos ou legais." },
-        { title: "Segurança, transferências internacionais e crianças", body: "Utilizamos medidas técnicas e organizativas razoáveis concebidas para proteger as informações contra acesso não autorizado, perda, uso indevido ou alteração, mas nenhum sistema pode ser garantido como totalmente seguro. As tuas informações podem ser tratadas em países diferentes do teu onde operam os nossos fornecedores ou infraestruturas, sujeitas a salvaguardas adequadas quando exigidas por lei. Alguns produtos podem destinar-se a públicos amplos e, se uma app ou jogo específico for concebido para crianças ou suscetível de ser usado por crianças, procuramos reduzir a recolha de dados, limitar o tratamento sensível e cumprir os requisitos aplicáveis de privacidade infantil e das plataformas." },
-        { title: "Alterações e contacto", body: "Podemos atualizar esta Política de privacidade periodicamente para refletir alterações nos nossos produtos, práticas de dados, tecnologias, requisitos legais ou regras das plataformas. A versão atualizada torna-se eficaz quando for publicada, salvo se for indicada outra data de entrada em vigor. Para questões de privacidade, pedidos de acesso ou eliminação, ou notificações legais relacionadas com dados pessoais, contacta-nos através dos dados de contacto de privacidade ou jurídicos publicados no nosso site." }
-      ],
-      disclaimer: "Última atualização: 19 de março de 2026."
-    },
+    privacy: privacyTranslation("pt"),
     terms: {
       title: "Termos de serviço",
       intro: "Estes Termos de serviço regulam o teu acesso e uso do site da StoopidCartoons, das apps, dos jogos, dos conteúdos digitais, das páginas de store e dos serviços relacionados.",
@@ -432,21 +264,7 @@ export const legalTranslations = {
       termsTitle: "Услови коришћења — StoopidCartoons",
       termsDescription: "Услови који важе за StoopidCartoons сајт, апликације, игре, дигитални садржај и повезане услуге."
     },
-    privacy: {
-      title: "Политика приватности",
-      intro: "Ова Политика приватности објашњава како StoopidCartoons прикупља, користи, чува, дели и штити информације када користите наш сајт, апликације, игре, странице у продавницама, канале подршке и повезане услуге.",
-      sections: [
-        { title: "Обухват и руковалац подацима", body: "Ова политика се примењује на StoopidCartoons сајт, Андроид апликације и игре, будуће iOS апликације и игре, као и повезане услуге, осим ако одређени производ нема сопствено посебно обавештење о приватности. StoopidCartoons је руковалац личним подацима који се обрађују према овој политици, осим ако за одређену услугу или трансакцију није јасно наведен други руковалац." },
-        { title: "Које информације прикупљамо", body: "У зависности од производа, уређаја и ваших подешавања, можемо прикупљати информације као што су контакт подаци које нам пошаљете, поруке подршци, идентификатори налога, информације о уређају и апликацији, IP адреса, логови о падовима, дијагностика, догађаји коришћења или играња, статус куповина или претплата, идентификатори продавнице, огласни идентификатори када је то дозвољено, подаци о колачићима на сајту и садржај који одлучите да пошаљете. Не прикупљамо намерно више података него што је разумно потребно за рад, унапређење, безбедност, подршку и законито пословно управљање нашим услугама." },
-        { title: "Како користимо информације", body: "Информације користимо да пружимо и одржавамо наше услуге, очувамо функционалност налога или игре, обрадимо трансакције, побољшамо перформансе и употребљивост, заштитимо наше системе, спречимо превару или злоупотребу, одговоримо на захтеве за подршку, комуницирамо о важним питањима у вези са услугом, испунимо законске обавезе и остваримо наша уговорна права. Када је то дозвољено законом, можемо користити и агрегиране или деидентификоване информације за аналитику, планирање производа и пословно извештавање." },
-        { title: "Правни основ, сагласност и дозволе", body: "У зависности од ваше локације, информације обрађујемо на основу извршења уговора, легитимног интереса, поштовања законских обавеза и сагласности када је сагласност потребна. Ако апликација тражи приступ функцијама уређаја или подацима заштићеним дозволама платформе, очекујемо да тај приступ буде објашњен у апликацији и контролисан преко упита за дозволе и подешавања које пружа ваш уређај или платформа. Ако одређени производ користи праћење, персонализовано оглашавање или сличну обраду, тај производ треба да пружи обавештења и захтеве за дозволу које траже важећи закон или правила платформе." },
-        { title: "Дељење, извршиоци обраде, SDK-ови и продавнице", body: "Не продајемо личне податке. Податке можемо делити са пружаоцима услуга и извршиоцима обраде који нам помажу око хостинга, аналитике, пријаве рушења апликација, испоруке садржаја, комуникације, обраде плаћања, корисничке подршке или безбедности система. Такође можемо примати или усклађивати ограничене податке о трансакцијама и претплатама од Google Play-а, Apple-а или других пружалаца платформи. Ако производ садржи SDK-ове трећих страна, уграђене услуге, огласне мреже или аналитичке алате, подаци које они обрађују морају се третирати у складу са овом политиком и применљивим објавама платформе." },
-        { title: "Чување, брисање и ваша права", body: "Информације чувамо само онолико дуго колико је разумно потребно за сврхе описане у овој политици, укључујући подршку, безбедност, спречавање преваре, рачуноводство и правну усклађеност. Рокови чувања могу се разликовати у зависности од врсте података и производа. У складу са важећим правом, можете имати право на приступ, исправку, брисање, ограничење обраде, приговор или добијање копије својих личних података, као и право да повучете сагласност када се обрада заснива на сагласности. Када производ нуди налог, захтеви за брисање могу захтевати проверу идентитета и могу бити ограничени када одређене евиденције морамо да задржимо из безбедносних, пореских, рачуноводствених, правних или разлога решавања спорова." },
-        { title: "Безбедност, међународни трансфери и деца", body: "Примењујемо разумне техничке и организационе мере осмишљене да заштите информације од неовлашћеног приступа, губитка, злоупотребе или измене, али ниједан систем не може бити потпуно безбедан. Ваше информације могу се обрађивати у државама различитим од ваше, где послују наши пружаоци услуга или инфраструктура, уз одговарајуће заштитне мере када их закон захтева. Неки производи могу бити намењени широкој публици, а ако је одређена апликација или игра намењена деци или је вероватно да ће је користити деца, трудимо се да смањимо прикупљање података, ограничимо осетљиву обраду и поштујемо применљиве захтеве за приватност деце и правила платформе." },
-        { title: "Измене и контакт", body: "Можемо повремено ажурирати ову Политику приватности како бисмо одразили промене у нашим производима, праксама обраде података, технологијама, законским захтевима или правилима платформи. Ажурирана верзија ступа на снагу када буде објављена, осим ако није наведен другачији датум ступања на снагу. За питања о приватности, захтеве за приступ или брисање, или правна обавештења у вези са личним подацима, контактирајте нас путем података за приватност или правне контакте објављених на нашем сајту." }
-      ],
-      disclaimer: "Последње ажурирање: 19. март 2026."
-    },
+    privacy: privacyTranslation("sr"),
     terms: {
       title: "Услови коришћења",
       intro: "Ови Услови коришћења уређују ваш приступ и коришћење StoopidCartoons сајта, апликација, игара, дигиталног садржаја, страница у продавницама и повезаних услуга.",
@@ -471,21 +289,7 @@ export const legalTranslations = {
       termsTitle: "Uvjeti korištenja — StoopidCartoons",
       termsDescription: "Uvjeti koji vrijede za StoopidCartoons web stranicu, aplikacije, igre, digitalni sadržaj i povezane usluge."
     },
-    privacy: {
-      title: "Pravila privatnosti",
-      intro: "Ova Pravila privatnosti objašnjavaju kako StoopidCartoons prikuplja, koristi, pohranjuje, dijeli i štiti informacije kada koristite našu web stranicu, aplikacije, igre, stranice u trgovinama, kanale podrške i povezane usluge.",
-      sections: [
-        { title: "Opseg i voditelj obrade", body: "Ova pravila primjenjuju se na StoopidCartoons web stranicu, Android aplikacije i igre, buduće iOS aplikacije i igre te povezane usluge, osim ako određeni proizvod ne sadrži vlastitu zasebnu obavijest o privatnosti. StoopidCartoons je voditelj obrade osobnih podataka koji se obrađuju prema ovim pravilima, osim ako je za određenu uslugu ili transakciju jasno naveden drugi voditelj." },
-        { title: "Koje informacije prikupljamo", body: "Ovisno o proizvodu, uređaju i vašim postavkama, možemo prikupljati informacije kao što su kontakt podaci koje nam pošaljete, poruke podršci, identifikatori računa, informacije o uređaju i aplikaciji, IP adresa, zapisnici o rušenju aplikacije, dijagnostika, događaji korištenja ili igranja, status kupnji ili pretplata, identifikatori trgovine, identifikatori za oglašavanje kada je to dopušteno, podaci o kolačićima na web stranici i sadržaj koji odlučite poslati. Namjerno ne prikupljamo više podataka nego što je razumno potrebno za rad, poboljšanje, sigurnost, podršku i zakonito poslovno upravljanje našim uslugama." },
-        { title: "Kako koristimo informacije", body: "Informacije koristimo za pružanje i rad naših usluga, održavanje funkcionalnosti računa ili igre, obradu transakcija, poboljšanje performansi i upotrebljivosti, zaštitu naših sustava, sprječavanje prijevare ili zlouporabe, odgovaranje na zahtjeve za podršku, komunikaciju o važnim pitanjima usluge, ispunjavanje zakonskih obveza i ostvarivanje naših ugovornih prava. Kada je to dopušteno zakonom, možemo koristiti i agregirane ili deidentificirane informacije za analitiku, planiranje proizvoda i poslovno izvještavanje." },
-        { title: "Pravna osnova, privola i dozvole", body: "Ovisno o vašoj lokaciji, informacije obrađujemo na temelju izvršavanja ugovora, legitimnog interesa, poštivanja zakonskih obveza i privole kada je privola potrebna. Ako aplikacija traži pristup funkcijama uređaja ili podacima zaštićenima dozvolama platforme, očekujemo da taj pristup bude objašnjen u aplikaciji i kontroliran putem zahtjeva za dozvole i postavki koje pruža vaš uređaj ili platforma. Ako određeni proizvod koristi praćenje, personalizirano oglašavanje ili sličnu obradu, taj proizvod mora pružiti obavijesti i zahtjeve za dozvolu koje traži važeći zakon ili pravila platforme." },
-        { title: "Dijeljenje, izvršitelji obrade, SDK-ovi i trgovine", body: "Ne prodajemo osobne podatke. Podatke možemo dijeliti s pružateljima usluga i izvršiteljima obrade koji nam pomažu u hostingu usluga, mjerenju analitike, prijavi rušenja, isporuci sadržaja, upravljanju komunikacijama, obradi plaćanja, korisničkoj podršci ili zaštiti naših sustava. Također možemo primati ili usklađivati ograničene podatke o transakcijama i pretplatama od Google Playa, Applea ili drugih pružatelja platformi. Ako proizvod uključuje SDK-ove trećih strana, ugrađene usluge, oglasne mreže ili alate za analitiku, podaci koje oni obrađuju moraju se obrađivati u skladu s ovim pravilima i primjenjivim objavama platforme." },
-        { title: "Zadržavanje, brisanje i vaša prava", body: "Informacije čuvamo samo onoliko dugo koliko je razumno potrebno za svrhe opisane u ovim pravilima, uključujući podršku, sigurnost, sprječavanje prijevare, računovodstvo i pravnu usklađenost. Rokovi čuvanja mogu se razlikovati prema vrsti podataka i proizvodu. U skladu s primjenjivim pravom, možete imati pravo pristupa, ispravka, brisanja, ograničenja obrade, prigovora ili dobivanja kopije svojih osobnih podataka, kao i pravo povlačenja privole kada se obrada temelji na privoli. Kada proizvod nudi račun, zahtjevi za brisanjem mogu zahtijevati provjeru i mogu biti ograničeni kada određene evidencije moramo zadržati iz sigurnosnih, poreznih, računovodstvenih, pravnih razloga ili radi rješavanja sporova." },
-        { title: "Sigurnost, međunarodni prijenosi i djeca", body: "Primjenjujemo razumne tehničke i organizacijske mjere osmišljene za zaštitu informacija od neovlaštenog pristupa, gubitka, zlouporabe ili izmjene, ali nijedan sustav ne može biti potpuno siguran. Vaše informacije mogu se obrađivati u državama različitima od vaše u kojima djeluju naši pružatelji usluga ili infrastruktura, uz odgovarajuće zaštitne mjere kada ih zakon zahtijeva. Neki proizvodi mogu biti namijenjeni širokoj publici, a ako je određena aplikacija ili igra namijenjena djeci ili je vjerojatno da će je djeca koristiti, nastojimo smanjiti prikupljanje podataka, ograničiti osjetljivu obradu i poštovati primjenjive zahtjeve za privatnost djece i pravila platforme." },
-        { title: "Izmjene i kontakt", body: "Ova Pravila privatnosti možemo povremeno ažurirati kako bismo odrazili promjene u našim proizvodima, praksama obrade podataka, tehnologijama, zakonskim zahtjevima ili pravilima platformi. Ažurirana verzija stupa na snagu objavom, osim ako nije naveden drugi datum stupanja na snagu. Za pitanja o privatnosti, zahtjeve za pristup ili brisanje ili pravne obavijesti povezane s osobnim podacima, kontaktirajte nas putem podataka za privatnost ili pravni kontakt objavljenih na našoj web stranici." }
-      ],
-      disclaimer: "Zadnje ažuriranje: 19. ožujka 2026."
-    },
+    privacy: privacyTranslation("hr"),
     terms: {
       title: "Uvjeti korištenja",
       intro: "Ovi Uvjeti korištenja uređuju vaš pristup i korištenje StoopidCartoons web stranice, aplikacija, igara, digitalnog sadržaja, stranica u trgovinama i povezanih usluga.",
@@ -510,21 +314,7 @@ export const legalTranslations = {
       termsTitle: "Servicevoorwaarden — StoopidCartoons",
       termsDescription: "Voorwaarden die van toepassing zijn op de StoopidCartoons-website, apps, games, digitale content en gerelateerde diensten."
     },
-    privacy: {
-      title: "Privacybeleid",
-      intro: "Dit Privacybeleid legt uit hoe StoopidCartoons informatie verzamelt, gebruikt, opslaat, deelt en beschermt wanneer je onze website, apps, games, storevermeldingen, supportkanalen en gerelateerde diensten gebruikt.",
-      sections: [
-        { title: "Reikwijdte en verwerkingsverantwoordelijke", body: "Dit beleid is van toepassing op de StoopidCartoons-website, Android-apps en -games, toekomstige iOS-apps en -games en gerelateerde diensten, tenzij een specifiek product een eigen afzonderlijke privacyverklaring bevat. StoopidCartoons is de verwerkingsverantwoordelijke voor persoonsgegevens die onder dit beleid worden verwerkt, tenzij voor een specifieke dienst of transactie duidelijk een andere verantwoordelijke wordt genoemd." },
-        { title: "Welke informatie we verzamelen", body: "Afhankelijk van het product, het apparaat en je instellingen kunnen wij informatie verzamelen zoals contactgegevens die je aan ons verstrekt, supportberichten, account-ID’s, apparaat- en app-informatie, IP-adres, crashlogs, diagnosegegevens, speel- of gebruiksgebeurtenissen, abonnements- of aankoopstatus, store-ID’s, advertentie-ID’s waar toegestaan, cookiegegevens op de website en inhoud die je vrijwillig aanlevert. We verzamelen niet bewust meer gegevens dan redelijkerwijs nodig is voor de werking, verbetering, beveiliging, ondersteuning en rechtmatige bedrijfsvoering van onze diensten." },
-        { title: "Hoe we informatie gebruiken", body: "We gebruiken informatie om onze diensten aan te bieden en te laten werken, account- of gameplayfunctionaliteit te onderhouden, transacties te verwerken, prestaties en bruikbaarheid te verbeteren, onze systemen te beveiligen, fraude of misbruik te voorkomen, supportverzoeken te beantwoorden, te communiceren over belangrijke servicezaken, te voldoen aan wettelijke verplichtingen en onze contractuele rechten af te dwingen. Waar de wet dit toestaat, kunnen we ook geaggregeerde of geanonimiseerde informatie gebruiken voor analytics, productplanning en bedrijfsrapportage." },
-        { title: "Rechtsgronden, toestemming en machtigingen", body: "Afhankelijk van je locatie verwerken wij informatie op basis van uitvoering van een overeenkomst, gerechtvaardigde belangen, naleving van wettelijke verplichtingen en toestemming wanneer toestemming vereist is. Als een app toegang vraagt tot apparaatfuncties of gegevens die door platformmachtigingen worden beschermd, verwachten wij dat die toegang in de app wordt uitgelegd en wordt beheerd via de toestemmingsverzoeken en instellingen van je apparaat of platform. Als een product tracking, gepersonaliseerde reclame of soortgelijke verwerking gebruikt, moet dat product de meldingen en toestemmingsverzoeken bieden die op grond van toepasselijk recht of platformregels vereist zijn." },
-        { title: "Delen, verwerkers, SDK’s en stores", body: "We verkopen geen persoonsgegevens. We kunnen gegevens delen met dienstverleners en verwerkers die ons helpen met hosting, analytics, crashrapportage, contentlevering, communicatiebeheer, betalingsverwerking, klantenondersteuning of systeembescherming. We kunnen ook beperkte transactie- en abonnementsgegevens ontvangen of afstemmen van Google Play, Apple of andere platformaanbieders. Als een product SDK’s van derden, ingebedde diensten, advertentienetwerken of analysetools bevat, moeten de gegevens die zij verwerken worden behandeld in overeenstemming met dit beleid en toepasselijke platformmeldingen." },
-        { title: "Bewaartermijnen, verwijdering en je rechten", body: "We bewaren informatie alleen zo lang als redelijkerwijs nodig is voor de doeleinden die in dit beleid worden beschreven, waaronder support, beveiliging, fraudepreventie, boekhouding en juridische naleving. Bewaartermijnen kunnen verschillen per gegevenstype en product. Onder toepasselijk recht heb je mogelijk het recht om je persoonsgegevens in te zien, te corrigeren, te verwijderen, de verwerking te beperken, bezwaar te maken of een kopie te ontvangen, en om toestemming in te trekken wanneer de verwerking op toestemming berust. Waar een product een account aanbiedt, kunnen verwijderingsverzoeken verificatie vereisen en beperkt zijn wanneer wij bepaalde gegevens moeten bewaren voor beveiliging, geschillenbeslechting, fiscale, boekhoudkundige of juridische redenen." },
-        { title: "Beveiliging, internationale doorgiften en kinderen", body: "We gebruiken redelijke technische en organisatorische maatregelen die bedoeld zijn om informatie te beschermen tegen ongeoorloofde toegang, verlies, misbruik of wijziging, maar geen enkel systeem kan volledig veilig worden gegarandeerd. Je informatie kan worden verwerkt in andere landen dan het jouwe waar onze aanbieders of infrastructuur actief zijn, onder passende waarborgen waar de wet dit vereist. Sommige producten kunnen voor een breed publiek zijn bedoeld en als een specifieke app of game voor kinderen is ontworpen of waarschijnlijk door kinderen wordt gebruikt, proberen we de gegevensverzameling te beperken, gevoelige verwerking te minimaliseren en te voldoen aan toepasselijke eisen voor kinderprivacy en platformregels." },
-        { title: "Wijzigingen en contact", body: "We kunnen dit Privacybeleid van tijd tot tijd bijwerken om veranderingen in onze producten, gegevenspraktijken, technologieën, wettelijke vereisten of platformregels weer te geven. De bijgewerkte versie wordt van kracht zodra deze wordt gepubliceerd, tenzij een andere ingangsdatum wordt vermeld. Voor privacyvragen, verzoeken om inzage of verwijdering, of juridische kennisgevingen met betrekking tot persoonsgegevens kun je contact met ons opnemen via de privacy- of juridische contactgegevens op onze website." }
-      ],
-      disclaimer: "Laatst bijgewerkt: 19 maart 2026."
-    },
+    privacy: privacyTranslation("nl"),
     terms: {
       title: "Servicevoorwaarden",
       intro: "Deze Servicevoorwaarden regelen je toegang tot en gebruik van de StoopidCartoons-website, apps, games, digitale inhoud, storevermeldingen en gerelateerde diensten.",
@@ -549,21 +339,7 @@ export const legalTranslations = {
       termsTitle: "Warunki korzystania — StoopidCartoons",
       termsDescription: "Warunki dotyczące strony StoopidCartoons, aplikacji, gier, treści cyfrowych i usług powiązanych."
     },
-    privacy: {
-      title: "Polityka prywatności",
-      intro: "Niniejsza Polityka prywatności wyjaśnia, w jaki sposób StoopidCartoons zbiera, wykorzystuje, przechowuje, udostępnia i chroni informacje, gdy korzystasz z naszej strony internetowej, aplikacji, gier, kart produktów w sklepach, kanałów wsparcia i usług powiązanych.",
-      sections: [
-        { title: "Zakres i administrator danych", body: "Niniejsza polityka ma zastosowanie do strony internetowej StoopidCartoons, aplikacji i gier na Androida, przyszłych aplikacji i gier na iOS oraz usług powiązanych, chyba że dany produkt zawiera własną odrębną informację o prywatności. StoopidCartoons jest administratorem danych osobowych przetwarzanych na podstawie niniejszej polityki, chyba że dla konkretnej usługi lub transakcji wyraźnie wskazano innego administratora." },
-        { title: "Jakie informacje zbieramy", body: "W zależności od produktu, urządzenia i Twoich ustawień możemy zbierać informacje takie jak przesłane nam dane kontaktowe, wiadomości do wsparcia, identyfikatory konta, informacje o urządzeniu i aplikacji, adres IP, logi awarii, dane diagnostyczne, zdarzenia dotyczące użycia lub rozgrywki, status zakupów lub subskrypcji, identyfikatory sklepu, identyfikatory reklamowe tam, gdzie jest to dozwolone, dane cookie na stronie internetowej oraz treści, które dobrowolnie przesyłasz. Nie zbieramy świadomie większej ilości danych, niż jest to rozsądnie konieczne do działania, ulepszania, zabezpieczania, wspierania i zgodnego z prawem prowadzenia naszych usług." },
-        { title: "Jak wykorzystujemy informacje", body: "Wykorzystujemy informacje w celu świadczenia i obsługi naszych usług, utrzymywania funkcji konta lub rozgrywki, przetwarzania transakcji, poprawy wydajności i użyteczności, ochrony naszych systemów, zapobiegania oszustwom lub nadużyciom, odpowiadania na prośby o wsparcie, komunikowania ważnych spraw dotyczących usługi, spełniania obowiązków prawnych oraz dochodzenia naszych praw umownych. Tam, gdzie prawo na to pozwala, możemy również wykorzystywać dane zagregowane lub zanonimizowane do analityki, planowania produktów i raportowania biznesowego." },
-        { title: "Podstawy prawne, zgoda i uprawnienia", body: "W zależności od Twojej lokalizacji przetwarzamy informacje na podstawie wykonania umowy, prawnie uzasadnionego interesu, obowiązków prawnych oraz zgody, gdy zgoda jest wymagana. Jeśli aplikacja żąda dostępu do funkcji urządzenia lub danych chronionych uprawnieniami platformy, oczekujemy, że taki dostęp będzie wyjaśniony w aplikacji i kontrolowany za pomocą komunikatów o uprawnieniach i ustawień dostępnych na Twoim urządzeniu lub platformie. Jeżeli dany produkt wykorzystuje śledzenie, reklamę spersonalizowaną lub podobne przetwarzanie, produkt ten powinien zapewniać ujawnienia i prośby o zgodę wymagane przez obowiązujące prawo lub zasady platformy." },
-        { title: "Udostępnianie, podmioty przetwarzające, SDK i sklepy", body: "Nie sprzedajemy danych osobowych. Możemy udostępniać dane usługodawcom i podmiotom przetwarzającym, które pomagają nam hostować usługi, mierzyć analitykę, raportować awarie, dostarczać treści, zarządzać komunikacją, przetwarzać płatności, zapewniać wsparcie klienta lub chronić nasze systemy. Możemy również otrzymywać lub uzgadniać ograniczone dane dotyczące transakcji i subskrypcji od Google Play, Apple lub innych dostawców platform. Jeśli produkt zawiera zewnętrzne SDK, usługi osadzone, sieci reklamowe lub narzędzia analityczne, dane przez nie przetwarzane muszą być traktowane zgodnie z niniejszą polityką i odpowiednimi ujawnieniami platformy." },
-        { title: "Przechowywanie, usuwanie i Twoje prawa", body: "Przechowujemy informacje tylko tak długo, jak jest to rozsądnie konieczne do celów opisanych w niniejszej polityce, w tym wsparcia, bezpieczeństwa, zapobiegania oszustwom, księgowości i zgodności z prawem. Okresy przechowywania mogą się różnić w zależności od rodzaju danych i produktu. Zgodnie z obowiązującym prawem możesz mieć prawo dostępu do swoich danych osobowych, ich sprostowania, usunięcia, ograniczenia przetwarzania, sprzeciwu lub uzyskania ich kopii, a także do wycofania zgody, gdy przetwarzanie opiera się na zgodzie. Gdy produkt oferuje konto, żądania usunięcia mogą wymagać weryfikacji i mogą być ograniczone, jeśli musimy zachować określone dane z powodów bezpieczeństwa, rozwiązywania sporów, podatkowych, księgowych lub prawnych." },
-        { title: "Bezpieczeństwo, transfery międzynarodowe i dzieci", body: "Stosujemy rozsądne środki techniczne i organizacyjne mające chronić informacje przed nieuprawnionym dostępem, utratą, niewłaściwym użyciem lub zmianą, jednak żaden system nie może być uznany za całkowicie bezpieczny. Twoje informacje mogą być przetwarzane w krajach innych niż Twój, w których działają nasi dostawcy lub infrastruktura, z odpowiednimi zabezpieczeniami tam, gdzie wymaga tego prawo. Niektóre produkty mogą być przeznaczone dla szerokiego grona odbiorców, a jeśli konkretna aplikacja lub gra jest przeznaczona dla dzieci lub prawdopodobne jest, że będzie używana przez dzieci, staramy się ograniczać zbieranie danych, ograniczać wrażliwe przetwarzanie oraz przestrzegać odpowiednich wymogów dotyczących prywatności dzieci i zasad platform." },
-        { title: "Zmiany i kontakt", body: "Możemy od czasu do czasu aktualizować niniejszą Politykę prywatności, aby odzwierciedlać zmiany w naszych produktach, praktykach dotyczących danych, technologiach, wymogach prawnych lub zasadach platform. Zaktualizowana wersja staje się skuteczna z chwilą publikacji, chyba że wskazano inną datę wejścia w życie. W sprawie pytań dotyczących prywatności, żądań dostępu lub usunięcia danych albo zawiadomień prawnych związanych z danymi osobowymi skontaktuj się z nami za pośrednictwem danych kontaktowych dotyczących prywatności lub spraw prawnych opublikowanych na naszej stronie." }
-      ],
-      disclaimer: "Ostatnia aktualizacja: 19 marca 2026 r."
-    },
+    privacy: privacyTranslation("pl"),
     terms: {
       title: "Warunki korzystania",
       intro: "Niniejsze Warunki korzystania regulują dostęp do strony internetowej StoopidCartoons, aplikacji, gier, treści cyfrowych, kart produktów w sklepach i usług powiązanych oraz korzystanie z nich.",
@@ -588,21 +364,7 @@ export const legalTranslations = {
       termsTitle: "Termeni de utilizare — StoopidCartoons",
       termsDescription: "Termeni aplicabili site-ului StoopidCartoons, aplicațiilor, jocurilor, conținutului digital și serviciilor conexe."
     },
-    privacy: {
-      title: "Politica de confidențialitate",
-      intro: "Această Politică de confidențialitate explică modul în care StoopidCartoons colectează, folosește, stochează, partajează și protejează informațiile atunci când utilizați site-ul nostru, aplicațiile, jocurile, paginile din magazine, canalele de suport și serviciile conexe.",
-      sections: [
-        { title: "Domeniu de aplicare și operator de date", body: "Această politică se aplică site-ului StoopidCartoons, aplicațiilor și jocurilor Android, viitoarelor aplicații și jocuri iOS și serviciilor conexe, cu excepția cazului în care un produs specific include propria sa notificare de confidențialitate separată. StoopidCartoons este operatorul datelor cu caracter personal prelucrate în baza acestei politici, cu excepția situației în care pentru un anumit serviciu sau o anumită tranzacție este identificat în mod clar un alt operator." },
-        { title: "Ce informații colectăm", body: "În funcție de produs, dispozitiv și setările dumneavoastră, putem colecta informații precum datele de contact pe care ni le trimiteți, mesaje de suport, identificatori de cont, informații despre dispozitiv și aplicație, adresa IP, jurnale de erori, date de diagnostic, evenimente de utilizare sau de joc, starea achizițiilor sau abonamentelor, identificatori ai magazinului, identificatori publicitari acolo unde sunt permiși, date cookie pe site și conținutul pe care alegeți să îl transmiteți. Nu colectăm în mod intenționat mai multe date decât este rezonabil necesar pentru operarea, îmbunătățirea, securitatea, suportul și administrarea legală a serviciilor noastre." },
-        { title: "Cum folosim informațiile", body: "Folosim informațiile pentru a furniza și opera serviciile noastre, pentru a menține funcționalitățile de cont sau de joc, pentru a procesa tranzacții, pentru a îmbunătăți performanța și uzabilitatea, pentru a proteja sistemele noastre, pentru a preveni frauda sau abuzul, pentru a răspunde solicitărilor de suport, pentru a comunica aspecte importante despre servicii, pentru a respecta obligațiile legale și pentru a ne exercita drepturile contractuale. Acolo unde legea permite, putem folosi și informații agregate sau de-identificate pentru analytics, planificare de produs și raportare de business." },
-        { title: "Temeiuri legale, consimțământ și permisiuni", body: "În funcție de locația dumneavoastră, prelucrăm informațiile pe baza executării contractului, a intereselor legitime, a obligațiilor legale și a consimțământului atunci când consimțământul este necesar. Dacă o aplicație solicită acces la funcții ale dispozitivului sau la date protejate prin permisiuni ale platformei, ne așteptăm ca acel acces să fie explicat în aplicație și controlat prin solicitările de permisiune și setările oferite de dispozitivul sau platforma dumneavoastră. Dacă un produs folosește urmărire, publicitate personalizată sau prelucrări similare, produsul respectiv ar trebui să furnizeze informările și solicitările de permisiune cerute de legea aplicabilă sau de regulile platformei." },
-        { title: "Partajare, persoane împuternicite, SDK-uri și magazine", body: "Nu vindem date personale. Putem partaja date cu furnizori de servicii și persoane împuternicite care ne ajută să găzduim serviciile, să măsurăm analytics, să raportăm erori, să livrăm conținut, să gestionăm comunicările, să procesăm plăți, să oferim suport clienților sau să protejăm sistemele noastre. De asemenea, putem primi sau reconcilia date limitate despre tranzacții și abonamente de la Google Play, Apple sau alți furnizori de platforme. Dacă un produs include SDK-uri terțe, servicii integrate, rețele publicitare sau instrumente de analiză, datele procesate de acestea trebuie tratate în mod consecvent cu această politică și cu informările aplicabile ale platformei." },
-        { title: "Păstrare, ștergere și drepturile dumneavoastră", body: "Păstrăm informațiile doar atât timp cât este rezonabil necesar pentru scopurile descrise în această politică, inclusiv suport, securitate, prevenirea fraudei, contabilitate și conformitate legală. Perioadele de păstrare pot diferi în funcție de tipul datelor și de produs. În conformitate cu legea aplicabilă, este posibil să aveți dreptul de acces, rectificare, ștergere, restricționare, opoziție sau de a primi o copie a datelor dumneavoastră cu caracter personal, precum și dreptul de a retrage consimțământul atunci când prelucrarea se bazează pe consimțământ. Atunci când un produs oferă un cont, cererile de ștergere pot necesita verificare și pot fi limitate în măsura în care trebuie să păstrăm anumite evidențe din motive de securitate, soluționare a disputelor, fiscale, contabile sau legale." },
-        { title: "Securitate, transferuri internaționale și copii", body: "Folosim măsuri tehnice și organizatorice rezonabile menite să protejeze informațiile împotriva accesului neautorizat, pierderii, utilizării abuzive sau modificării, însă niciun sistem nu poate fi garantat ca fiind complet sigur. Informațiile dumneavoastră pot fi prelucrate în alte țări decât cea în care vă aflați, acolo unde operează furnizorii noștri sau infrastructura noastră, cu garanții adecvate acolo unde legea le impune. Unele produse pot fi destinate unui public larg, iar dacă o anumită aplicație sau un anumit joc este destinat copiilor sau este susceptibil să fie utilizat de copii, încercăm să reducem colectarea de date, să limităm prelucrările sensibile și să respectăm cerințele aplicabile privind confidențialitatea copiilor și regulile platformelor." },
-        { title: "Modificări și contact", body: "Putem actualiza periodic această Politică de confidențialitate pentru a reflecta schimbări ale produselor noastre, practicilor privind datele, tehnologiilor, cerințelor legale sau regulilor platformelor. Versiunea actualizată devine efectivă la momentul publicării, cu excepția cazului în care este indicată o altă dată de intrare în vigoare. Pentru întrebări privind confidențialitatea, cereri de acces sau ștergere, ori notificări legale legate de datele cu caracter personal, contactați-ne prin datele de contact pentru confidențialitate sau juridice publicate pe site-ul nostru." }
-      ],
-      disclaimer: "Ultima actualizare: 19 martie 2026."
-    },
+    privacy: privacyTranslation("ro"),
     terms: {
       title: "Termeni de utilizare",
       intro: "Acești Termeni de utilizare reglementează accesul dumneavoastră la site-ul StoopidCartoons, aplicații, jocuri, conținut digital, pagini din magazine și servicii conexe, precum și utilizarea acestora.",

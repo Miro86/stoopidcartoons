@@ -1,0 +1,80 @@
+---
+import { privacyPolicies, privacyResources, privacyUpdated } from '../data/privacy';
+import type { Locale } from '../utils/translations';
+
+interface Props { lang: Locale }
+const { lang } = Astro.props;
+const p = privacyPolicies[lang];
+const date = new Intl.DateTimeFormat(lang, { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(`${privacyUpdated}T00:00:00Z`));
+---
+
+<section class="section">
+  <div class="wrapper legal-wrapper privacy-policy">
+    <div class="section-heading">
+      <h1 class="legal-title">{p.title}</h1>
+      <p>{p.intro}</p>
+      <p>{p.updatedLabel}: <time datetime={privacyUpdated}>{date}</time></p>
+      <a href="mailto:stoopidcartoons@gmail.com">stoopidcartoons@gmail.com</a>
+    </div>
+
+    <nav class="legal-note" aria-label={p.contentsLabel}>
+      <p><strong>{p.contentsLabel}</strong></p>
+      <ul>
+        <li><a href="#general-privacy">{p.generalTitle}</a></li>
+        <li><a href="#orbit-grill">{p.orbitTitle}</a></li>
+        <li><a href="#privacy-resources">{p.resourcesTitle}</a></li>
+      </ul>
+    </nav>
+
+    <section aria-labelledby="general-privacy">
+      <h2 id="general-privacy">{p.generalTitle}</h2>
+      <div class="privacy-sections">
+        {p.sections.map((section) => (
+          <article class="legal-card">
+            <h3>{section.title}</h3>
+            <p>{section.body}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section aria-labelledby="orbit-grill">
+      <h2 id="orbit-grill">{p.orbitTitle}</h2>
+      <p>{p.orbitIntro}</p>
+      <nav aria-label={p.orbitTitle}>
+        <ul>
+          {p.orbitSections.map((section) => (
+            <li><a href={`#orbit-grill-${section.id}`}>{section.title}</a></li>
+          ))}
+        </ul>
+      </nav>
+      <div class="privacy-sections">
+        {p.orbitSections.map((section) => (
+          <article class="legal-card" aria-labelledby={`orbit-grill-${section.id}`}>
+            <h3 id={`orbit-grill-${section.id}`}>{section.title}</h3>
+            <p>{section.body}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="legal-note" aria-labelledby="privacy-resources">
+      <h2 id="privacy-resources">{p.resourcesTitle}</h2>
+      <ul>
+        {privacyResources.map((href, index) => <li><a href={href}>{p.resourceLabels[index]}</a></li>)}
+      </ul>
+    </section>
+  </div>
+</section>
+
+<style>
+  .privacy-policy { max-width: 80ch; }
+  .privacy-sections { display: grid; gap: 1rem; }
+  .privacy-policy h2, .privacy-policy h3 { scroll-margin-top: 7rem; overflow-wrap: anywhere; }
+  .privacy-policy h3 { margin: 0; line-height: 1.35; }
+  .privacy-policy p { line-height: 1.75; }
+  .privacy-policy li { margin-block: .5rem; }
+  .privacy-policy a { text-decoration: underline; text-underline-offset: .2em; overflow-wrap: anywhere; }
+  .privacy-policy a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+  .privacy-policy ul { padding-inline-start: 1.4rem; }
+</style>
