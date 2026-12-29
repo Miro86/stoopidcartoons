@@ -13,12 +13,12 @@ for (const locale of locales) {
   const policy = JSON.parse(readFileSync(new URL(`src/data/privacy/${locale}.json`, root), 'utf8'));
   assert.deepEqual(Object.keys(policy).sort(), Object.keys(english).sort(), `${locale}: missing content keys`);
   assert.equal(policy.sections.length, 8, `${locale}: general coverage`);
-  assert.deepEqual(policy.orbitSections.map(({ id }) => id), expectedIds, `${locale}: Orbit Grill coverage`);
+  assert.deepEqual(policy.appSections.map(({ id }) => id), expectedIds, `${locale}: shared app and game coverage`);
   assert.equal(policy.resourceLabels.length, resources.length);
-  for (const [index, section] of [...policy.sections, ...policy.orbitSections].entries()) {
+  for (const [index, section] of [...policy.sections, ...policy.appSections].entries()) {
     assert.ok(section.title.trim() && section.body.trim(), `${locale}: empty section`);
     if (locale !== 'en') {
-      assert.notEqual(section.body, [...english.sections, ...english.orbitSections][index].body, `${locale}: English fallback`);
+      assert.notEqual(section.body, [...english.sections, ...english.appSections][index].body, `${locale}: English fallback`);
     }
   }
 
@@ -29,12 +29,20 @@ for (const locale of locales) {
   assert.equal([...html.matchAll(/<h3\b/g)].length, 20);
   assert.ok(html.includes(`datetime="${updated}"`));
   assert.ok(html.includes('href="mailto:stoopidcartoons@gmail.com"'));
-  assert.ok(html.includes('com.stoopidcartoons.orbitgrill'));
+  assert.ok(policy.appsTitle.trim() && policy.appsIntro.includes('StoopidCartoons'));
+  assert.ok(!html.includes('com.stoopidcartoons.orbitgrill'));
+  assert.ok(!Object.keys(policy).some((key) => key.startsWith('orbit')));
+  assert.ok(!JSON.stringify(policy.appSections).includes('Orbit Grill'));
   assert.ok(html.includes(`rel="canonical" href="https://stoopidcartoons.com/${locale}/privacy/"`));
   assert.ok(!/Orbital Grill|TODO|PLACEHOLDER|google-services\.json|OrbitPrivacy|M11A|M11B|configuration\/private|AIza[\w-]{30,}|-----BEGIN .*PRIVATE KEY-----/.test(html), `${locale}: unintended public content`);
   const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map((match) => match[1]);
   assert.equal(ids.length, new Set(ids).size, `${locale}: duplicate IDs`);
+  assert.ok(ids.includes('apps-and-games'));
   assert.ok(ids.includes('orbit-grill'));
+  for (const id of expectedIds) {
+    assert.ok(ids.includes(`apps-and-games-${id}`), `${locale}: missing shared anchor ${id}`);
+    assert.ok(ids.includes(`orbit-grill-${id}`), `${locale}: missing legacy anchor ${id}`);
+  }
   for (const [, href] of html.matchAll(/href="([^"]+)"/g)) {
     if (href.startsWith('#')) assert.ok(ids.includes(href.slice(1)), `${locale}: broken anchor ${href}`);
     if (href.startsWith('/')) {

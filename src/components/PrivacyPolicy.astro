@@ -21,7 +21,7 @@ const date = new Intl.DateTimeFormat(lang, { dateStyle: 'long', timeZone: 'UTC' 
       <p><strong>{p.contentsLabel}</strong></p>
       <ul>
         <li><a href="#general-privacy">{p.generalTitle}</a></li>
-        <li><a href="#orbit-grill">{p.orbitTitle}</a></li>
+        <li><a href="#apps-and-games">{p.appsTitle}</a></li>
         <li><a href="#privacy-resources">{p.resourcesTitle}</a></li>
       </ul>
     </nav>
@@ -38,20 +38,23 @@ const date = new Intl.DateTimeFormat(lang, { dateStyle: 'long', timeZone: 'UTC' 
       </div>
     </section>
 
-    <section aria-labelledby="orbit-grill">
-      <h2 id="orbit-grill">{p.orbitTitle}</h2>
-      <p>{p.orbitIntro}</p>
-      <nav aria-label={p.orbitTitle}>
+    <section aria-labelledby="apps-and-games">
+      <!-- Keep previously published Orbit Grill links working. -->
+      <span id="orbit-grill" aria-hidden="true"></span>
+      <h2 id="apps-and-games">{p.appsTitle}</h2>
+      <p>{p.appsIntro}</p>
+      <nav aria-label={p.appsTitle}>
         <ul>
-          {p.orbitSections.map((section) => (
-            <li><a href={`#orbit-grill-${section.id}`}>{section.title}</a></li>
+          {p.appSections.map((section) => (
+            <li><a href={`#apps-and-games-${section.id}`}>{section.title}</a></li>
           ))}
         </ul>
       </nav>
       <div class="privacy-sections">
-        {p.orbitSections.map((section) => (
-          <article class="legal-card" aria-labelledby={`orbit-grill-${section.id}`}>
-            <h3 id={`orbit-grill-${section.id}`}>{section.title}</h3>
+        {p.appSections.map((section) => (
+          <article class="legal-card" aria-labelledby={`apps-and-games-${section.id}`}>
+            <span id={`orbit-grill-${section.id}`} aria-hidden="true"></span>
+            <h3 id={`apps-and-games-${section.id}`}>{section.title}</h3>
             <p>{section.body}</p>
           </article>
         ))}
@@ -70,7 +73,9 @@ const date = new Intl.DateTimeFormat(lang, { dateStyle: 'long', timeZone: 'UTC' 
 <style>
   .privacy-policy { max-width: 80ch; }
   .privacy-sections { display: grid; gap: 1rem; }
-  .privacy-policy h2, .privacy-policy h3 { scroll-margin-top: 7rem; overflow-wrap: anywhere; }
+  .privacy-policy [id] { scroll-margin-top: 7rem; }
+  .privacy-policy span[id] { display: block; }
+  .privacy-policy h2, .privacy-policy h3 { overflow-wrap: anywhere; }
   .privacy-policy h3 { margin: 0; line-height: 1.35; }
   .privacy-policy p { line-height: 1.75; }
   .privacy-policy li { margin-block: .5rem; }

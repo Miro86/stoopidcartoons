@@ -1,5 +1,7 @@
 # Privacy policy and Orbit Grill — REVIEW
 
+**Current scope (2026-12-29):** the policy now covers all StoopidCartoons apps and games under the owner's confirmation of identical service practices. See [GENERAL_PRIVACY_REVIEW.md](GENERAL_PRIVACY_REVIEW.md). The original review below is retained as historical implementation evidence.
+
 Prepared locally on **2026-12-23**. **Not published or deployed.** No Orbit Grill files, Google Play, AdMob or Firebase settings were changed.
 
 ## Result and URLs
