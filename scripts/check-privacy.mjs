@@ -30,6 +30,24 @@ for (const locale of locales) {
   assert.ok(html.includes(`datetime="${updated}"`));
   assert.ok(html.includes('href="mailto:stoopidcartoons@gmail.com"'));
   assert.ok(policy.appsTitle.trim() && policy.appsIntro.includes('StoopidCartoons'));
+  const sections = Object.fromEntries(policy.appSections.map((section) => [section.id, section.body]));
+  for (const age of ['13', '17', '18']) assert.ok(sections.age.includes(age), `${locale}: age group ${age}`);
+  for (const age of ['13', '16', '17', '18']) assert.ok(sections.advertising.includes(age), `${locale}: ad eligibility ${age}`);
+  assert.ok(/sim/i.test(sections.advertising), `${locale}: local country source`);
+  for (const id of ['ad-choices', 'analytics', 'crashes', 'retention']) {
+    assert.ok(sections[id].includes('Settings → Privacy'), `${locale}: privacy controls in ${id}`);
+  }
+  assert.ok(sections.analytics.includes('Android') && sections.crashes.includes('Android'), `${locale}: diagnostics disclosure`);
+  assert.ok(!JSON.stringify(policy).includes('Cowboy Duel'), `${locale}: product-specific scope`);
+  if (locale === 'en') {
+    assert.ok(!/off by default|adult-only|Under-18|Change age answer|Manage advertising privacy|Prefer not to say/.test(JSON.stringify(policy)), 'stale age/consent claims');
+    assert.ok(sections.analytics.includes('Where prior consent is not required, they are on until you switch them off'));
+    assert.ok(sections.crashes.includes('elsewhere they are on until you switch them off'));
+    assert.ok(sections.advertising.includes('never personalized') && sections.advertising.includes('countries requiring parental permission'));
+    assert.ok(sections.advertising.includes('never after refusal or an opt-out'));
+    assert.ok(sections.analytics.includes('not for advertising') && sections.crashes.includes('not used for advertising'));
+    assert.ok(sections.retention.includes('does not automatically erase information already sent to Google'));
+  }
   assert.ok(!html.includes('com.stoopidcartoons.orbitgrill'));
   assert.ok(!Object.keys(policy).some((key) => key.startsWith('orbit')));
   assert.ok(!JSON.stringify(policy.appSections).includes('Orbit Grill'));
