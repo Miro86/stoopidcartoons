@@ -9,8 +9,9 @@
   "websiteUrl": null,
   "schemaApplicationCategory": "ProductivityApplication",
   "relatedSlugs": [
-    "water-reminder",
-    "goal-tracker"
+    "goal-tracker",
+    "stretch-break-reminder",
+    "watch-later"
   ],
   "screenshotOrientation": "portrait",
   "translations": {

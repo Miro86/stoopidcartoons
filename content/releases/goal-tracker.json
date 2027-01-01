@@ -9,9 +9,9 @@
   "websiteUrl": null,
   "schemaApplicationCategory": "ProductivityApplication",
   "relatedSlugs": [
-    "water-reminder",
-    "habit-tracker",
-    "mood-tracker"
+    "daily-checklist",
+    "stretch-break-reminder",
+    "watch-later"
   ],
   "screenshotOrientation": "portrait",
   "translations": {
@@ -31,7 +31,7 @@
       ],
       "tags": [
         "Goal Tracker",
-        "Habit Tracker",
+        "Goal Planning",
         "Productivity App",
         "Progress Tracker",
         "Daily Goals",
